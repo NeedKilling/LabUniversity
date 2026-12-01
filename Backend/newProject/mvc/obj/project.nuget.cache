@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Ga+DxQ3KJ0U=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\MAKAR\\Desktop\\Makar\\Backend\\newProject\\mvc\\mvc.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\MAKAR\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.12\\microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
+    "C:\\Users\\MAKAR\\.nuget\\packages\\microsoft.openapi\\2.12.0\\microsoft.openapi.2.12.0.nupkg.sha512"
+  ],
+  "logs": []
+}

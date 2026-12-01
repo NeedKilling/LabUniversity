@@ -1,0 +1,12 @@
+## .NET
+bin/
+obj/
+*.user
+
+## Секреты
+.env
+appsettings.Local.json
+
+## IDE
+.vs/
+.idea/
