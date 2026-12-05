@@ -211,10 +211,8 @@ section("БЛОК 2. Очистка данных")
 
 orders = orders_raw.copy()
 
-# В pandas 3.x сочетание format="mixed", dayfirst=True ошибочно меняет
-# местами день и месяц в ISO-датах (2024-05-07 -> 2024-07-05).
-# Поэтому ISO-даты разбираем отдельным форматом, а для остальных
-# смешанных форматов используем рекомендуемые format="mixed", dayfirst=True.
+
+# ISO-даты разбираем отдельным форматом, а для остальных format="mixed", dayfirst=True.
 iso_mask = orders["Дата"].str.match(r"^\d{4}-\d{2}-\d{2}$")
 parsed_dates = pd.Series(pd.NaT, index=orders.index, dtype="datetime64[ns]")
 parsed_dates[iso_mask] = pd.to_datetime(
