@@ -1,5 +1,3 @@
-"""Практикум по масштабированию блокчейн-технологий: 15 заданий."""
-
 from __future__ import annotations
 
 import hashlib
@@ -8,37 +6,28 @@ from dataclasses import dataclass, field
 from typing import Iterable
 
 
-def sha256(text: str) -> str:
-    """Вернуть SHA-256-хэш строки в шестнадцатеричном виде."""
-    return hashlib.sha256(text.encode()).hexdigest()
-
-
-# Задание 1
+#1
 def transactions_per_hour(networks: dict[str, int]) -> tuple[dict[str, int], str]:
-    """Рассчитать число транзакций за час и определить сеть-лидера."""
     hourly = {name: tps * 3600 for name, tps in networks.items()}
     leader = max(hourly, key=hourly.get)
     return hourly, leader
 
 
-# Задание 2
+#2
 def read_operations_range(
     writes_per_second: int,
     min_reads_per_write: int = 100,
     max_reads_per_write: int = 10_000,
 ) -> tuple[int, int]:
-    """Вернуть минимальное и максимальное число операций чтения в секунду."""
     return (
         writes_per_second * min_reads_per_write,
         writes_per_second * max_reads_per_write,
     )
 
 
-# Задание 3
+#3
 @dataclass(frozen=True)
 class Block:
-    """Простой блок, хранящий хэш предыдущего блока."""
-
     index: int
     data: str
     prev_hash: str
@@ -52,7 +41,6 @@ class Block:
 
 
 def build_blockchain(data_items: Iterable[str]) -> list[Block]:
-    """Построить цепочку блоков; первый элемент становится генезис-блоком."""
     chain: list[Block] = []
     for index, data in enumerate(data_items):
         prev_hash = "0" if index == 0 else chain[-1].hash
@@ -60,9 +48,13 @@ def build_blockchain(data_items: Iterable[str]) -> list[Block]:
     return chain
 
 
-# Задание 5
+#4
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+#5
 def mine(data: str, difficulty: int) -> tuple[int, str]:
-    """Найти nonce, при котором хэш начинается с difficulty нулей."""
     if difficulty < 0:
         raise ValueError("Сложность не может быть отрицательной")
 
@@ -75,9 +67,8 @@ def mine(data: str, difficulty: int) -> tuple[int, str]:
         nonce += 1
 
 
-# Задание 6
+#6
 def merkle_root(transactions: Iterable[str]) -> str:
-    """Построить корень дерева Меркла для непустого списка транзакций."""
     level = [sha256(transaction) for transaction in transactions]
     if not level:
         raise ValueError("Список транзакций не должен быть пустым")
@@ -92,15 +83,13 @@ def merkle_root(transactions: Iterable[str]) -> str:
     return level[0]
 
 
-# Задание 7
+#7
 def is_51_percent_attack(hash_power_share: float) -> bool:
-    """Определить, контролирует ли участник более половины мощности сети."""
     return hash_power_share > 0.5
 
 
-# Задание 8
+#8
 def build_tangle(transaction_count: int, seed: int = 42) -> dict[int, list[int]]:
-    """Создать воспроизводимую структуру Tangle."""
     if transaction_count < 2:
         raise ValueError("Для Tangle нужны как минимум две транзакции")
 
@@ -111,22 +100,20 @@ def build_tangle(transaction_count: int, seed: int = 42) -> dict[int, list[int]]
     return tangle
 
 
-# Задание 9
+#9
 def confirmation_time(transaction_count: int, coefficient: float = 1000) -> float:
-    """Рассчитать условное время подтверждения транзакции."""
     if transaction_count <= 0:
         raise ValueError("Число транзакций должно быть положительным")
     return coefficient / transaction_count
 
 
-# Задание 10
+#10
 Transaction = dict[str, str | int]
 
 
 def index_address(
     transactions: Iterable[Transaction], address: str
 ) -> tuple[list[Transaction], int]:
-    """Найти транзакции адреса и рассчитать его итоговый баланс."""
     related: list[Transaction] = []
     balance = 0
     for transaction in transactions:
@@ -142,11 +129,10 @@ def index_address(
     return related, balance
 
 
-# Задание 11
+#11
 def subgraph_statistics(
     request_log: Iterable[tuple[str, int]],
 ) -> tuple[dict[str, int], str, int]:
-    """Суммировать запросы, найти лидера и общее число запросов."""
     totals: dict[str, int] = {}
     for subgraph, count in request_log:
         totals[subgraph] = totals.get(subgraph, 0) + count
@@ -156,28 +142,24 @@ def subgraph_statistics(
     return totals, busiest, sum(totals.values())
 
 
-# Задание 12
+#12
 def sign(message: str, private_key: str) -> str:
-    """Создать учебную подпись из сообщения и приватного ключа."""
     return sha256(message + private_key)
 
 
 def verify(message: str, private_key: str, signature: str) -> bool:
-    """Проверить учебную подпись."""
     return sign(message, private_key) == signature
 
 
-# Задание 13
+#13
 def quantum_states(qubit_count: int) -> int:
-    """Рассчитать число состояний, представимых заданным числом кубитов."""
     if qubit_count < 0:
         raise ValueError("Число кубитов не может быть отрицательным")
     return 2**qubit_count
 
 
-# Задание 14
+#14
 def prime_factors(number: int) -> list[int]:
-    """Разложить положительное целое число на простые множители."""
     if number < 2:
         return []
 
@@ -193,9 +175,8 @@ def prime_factors(number: int) -> list[int]:
     return factors
 
 
-# Задание 15
+#15
 def forecast_qubits(generations: Iterable[int]) -> tuple[list[float], float, int]:
-    """Рассчитать коэффициенты роста, их среднее и следующий прогноз."""
     values = list(generations)
     if len(values) < 2 or any(value <= 0 for value in values):
         raise ValueError("Нужны минимум два положительных значения")
@@ -228,7 +209,7 @@ if __name__ == "__main__":
     print(f"Максимум чтений/с: {maximum_reads:,}")
 
     print_heading(3, "Простейший блокчейн из блоков")
-    chain = build_blockchain(["Genesis", "Transaction 1", "Transaction 2"])
+    chain = build_blockchain(["Genesis", "Транзакция 1", "Транзакция 2"])
     for block in chain:
         print(
             f"Блок {block.index}: hash={block.hash[:16]}... "
@@ -313,7 +294,7 @@ if __name__ == "__main__":
     print_heading(13, "Кубиты: число состояний")
     for qubits in (1, 2, 8, 127):
         print(
-            f"{qubits:3} кубит(ов): {quantum_states(qubits)} состояний одновременно "
+            f"{qubits:3} кубит(ов): {quantum_states(qubits):,} состояний одновременно "
             f"| классика: {qubits} состояний"
         )
 
