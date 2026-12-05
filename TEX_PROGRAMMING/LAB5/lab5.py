@@ -1,13 +1,10 @@
-from __future__ import annotations
-
 import hashlib
 import random
 from dataclasses import dataclass, field
-from typing import Iterable
 
 
 #1
-def transactions_per_hour(networks: dict[str, int]) -> tuple[dict[str, int], str]:
+def transactions_per_hour(networks):
     hourly = {name: tps * 3600 for name, tps in networks.items()}
     leader = max(hourly, key=hourly.get)
     return hourly, leader
@@ -15,10 +12,10 @@ def transactions_per_hour(networks: dict[str, int]) -> tuple[dict[str, int], str
 
 #2
 def read_operations_range(
-    writes_per_second: int,
-    min_reads_per_write: int = 100,
-    max_reads_per_write: int = 10_000,
-) -> tuple[int, int]:
+    writes_per_second,
+    min_reads_per_write=100,
+    max_reads_per_write=10_000,
+):
     return (
         writes_per_second * min_reads_per_write,
         writes_per_second * max_reads_per_write,
@@ -33,15 +30,15 @@ class Block:
     prev_hash: str
     hash: str = field(init=False)
 
-    def __post_init__(self) -> None:
+    def __post_init__(self):
         object.__setattr__(self, "hash", self.calculate_hash())
 
-    def calculate_hash(self) -> str:
+    def calculate_hash(self):
         return sha256(f"{self.index}{self.data}{self.prev_hash}")
 
 
-def build_blockchain(data_items: Iterable[str]) -> list[Block]:
-    chain: list[Block] = []
+def build_blockchain(data_items):
+    chain = []
     for index, data in enumerate(data_items):
         prev_hash = "0" if index == 0 else chain[-1].hash
         chain.append(Block(index, data, prev_hash))
@@ -49,12 +46,12 @@ def build_blockchain(data_items: Iterable[str]) -> list[Block]:
 
 
 #4
-def sha256(text: str) -> str:
+def sha256(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
 #5
-def mine(data: str, difficulty: int) -> tuple[int, str]:
+def mine(data, difficulty):
     if difficulty < 0:
         raise ValueError("Сложность не может быть отрицательной")
 
@@ -68,7 +65,7 @@ def mine(data: str, difficulty: int) -> tuple[int, str]:
 
 
 #6
-def merkle_root(transactions: Iterable[str]) -> str:
+def merkle_root(transactions):
     level = [sha256(transaction) for transaction in transactions]
     if not level:
         raise ValueError("Список транзакций не должен быть пустым")
@@ -84,12 +81,12 @@ def merkle_root(transactions: Iterable[str]) -> str:
 
 
 #7
-def is_51_percent_attack(hash_power_share: float) -> bool:
+def is_51_percent_attack(hash_power_share):
     return hash_power_share > 0.5
 
 
 #8
-def build_tangle(transaction_count: int, seed: int = 42) -> dict[int, list[int]]:
+def build_tangle(transaction_count, seed=42):
     if transaction_count < 2:
         raise ValueError("Для Tangle нужны как минимум две транзакции")
 
@@ -101,20 +98,15 @@ def build_tangle(transaction_count: int, seed: int = 42) -> dict[int, list[int]]
 
 
 #9
-def confirmation_time(transaction_count: int, coefficient: float = 1000) -> float:
+def confirmation_time(transaction_count, coefficient=1000):
     if transaction_count <= 0:
         raise ValueError("Число транзакций должно быть положительным")
     return coefficient / transaction_count
 
 
 #10
-Transaction = dict[str, str | int]
-
-
-def index_address(
-    transactions: Iterable[Transaction], address: str
-) -> tuple[list[Transaction], int]:
-    related: list[Transaction] = []
+def index_address(transactions, address):
+    related = []
     balance = 0
     for transaction in transactions:
         sender = transaction["from"]
@@ -130,10 +122,8 @@ def index_address(
 
 
 #11
-def subgraph_statistics(
-    request_log: Iterable[tuple[str, int]],
-) -> tuple[dict[str, int], str, int]:
-    totals: dict[str, int] = {}
+def subgraph_statistics(request_log):
+    totals = {}
     for subgraph, count in request_log:
         totals[subgraph] = totals.get(subgraph, 0) + count
     if not totals:
@@ -143,27 +133,27 @@ def subgraph_statistics(
 
 
 #12
-def sign(message: str, private_key: str) -> str:
+def sign(message, private_key):
     return sha256(message + private_key)
 
 
-def verify(message: str, private_key: str, signature: str) -> bool:
+def verify(message, private_key, signature):
     return sign(message, private_key) == signature
 
 
 #13
-def quantum_states(qubit_count: int) -> int:
+def quantum_states(qubit_count):
     if qubit_count < 0:
         raise ValueError("Число кубитов не может быть отрицательным")
     return 2**qubit_count
 
 
 #14
-def prime_factors(number: int) -> list[int]:
+def prime_factors(number):
     if number < 2:
         return []
 
-    factors: list[int] = []
+    factors = []
     divisor = 2
     while divisor * divisor <= number:
         while number % divisor == 0:
@@ -176,7 +166,7 @@ def prime_factors(number: int) -> list[int]:
 
 
 #15
-def forecast_qubits(generations: Iterable[int]) -> tuple[list[float], float, int]:
+def forecast_qubits(generations):
     values = list(generations)
     if len(values) < 2 or any(value <= 0 for value in values):
         raise ValueError("Нужны минимум два положительных значения")
@@ -189,7 +179,7 @@ def forecast_qubits(generations: Iterable[int]) -> tuple[list[float], float, int
     return growth_rates, average_growth, forecast
 
 
-def print_heading(number: int, title: str) -> None:
+def print_heading(number, title):
     print(f"\n{'=' * 8} Задание {number}. {title} {'=' * 8}")
 
 
@@ -250,7 +240,7 @@ if __name__ == "__main__":
         )
 
     print_heading(10, "Индексатор транзакций")
-    transactions: list[Transaction] = [
+    transactions = [
         {"from": "Alice", "to": "Bob", "amount": 50},
         {"from": "Bob", "to": "Alice", "amount": 20},
         {"from": "Alice", "to": "Carol", "amount": 10},
