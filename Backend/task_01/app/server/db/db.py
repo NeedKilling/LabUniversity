@@ -13,7 +13,7 @@ engine = create_async_engine(DATABASE_URL)
 async_sessionmaker = async_sessionmaker(engine,expire_on_commit=False)
 
 
-id = Annotated[
+id_pk = Annotated[
     int,
     mapped_column(
         primary_key=True
@@ -49,7 +49,7 @@ class Base(AsyncAttrs, DeclarativeBase):
     def __tablename__(cls) -> str:
         return f"{cls.__name__.lower()}s"  # класс -> название  таблиц
     
-    id: Mapped[id]
+    id: Mapped[id_pk]
     createdAt: Mapped[createdAt]
     updatedAt: Mapped[updatedAt]
     isDeleted: Mapped[isDeleted]
